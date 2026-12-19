@@ -96,9 +96,6 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="site-footer__wordmark" aria-hidden>
-          viyal
-        </div>
 
         <div className="site-footer__bottom">
           <p>{company.copyright}</p>
