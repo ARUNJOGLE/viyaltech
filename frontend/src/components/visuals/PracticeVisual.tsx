@@ -121,7 +121,7 @@ function CloudScene() {
       </div>
       <svg className="cloud" viewBox="0 0 400 290">
         <defs>
-          <linearGradient id="cloud-line" x1="0" x2="0" y1="0" y2="1">
+          <linearGradient id="cloud-line" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="40" y2="250">
             <stop offset="0" stopColor="var(--accent)" stopOpacity="0.9" />
             <stop offset="1" stopColor="var(--brand)" stopOpacity="0.5" />
           </linearGradient>

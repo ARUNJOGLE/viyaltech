@@ -553,22 +553,9 @@ kbd {
   color: var(--text-faint);
 }
 
-.site-footer__wordmark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(6rem, 24vw, 22rem);
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-  text-align: center;
-  margin-top: clamp(48px, 8vw, 96px);
-  background: linear-gradient(180deg, var(--line-strong) 0%, transparent 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  user-select: none;
-}
 
 .site-footer__bottom {
+  margin-top: clamp(48px, 7vw, 88px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -119,8 +119,8 @@ ol {
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 0.98;
-  font-size: clamp(2.7rem, 7vw, 6.2rem);
-  font-variation-settings: 'wdth' 92;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  font-variation-settings: 'wdth' 78;
 }
 
 .h2 {
