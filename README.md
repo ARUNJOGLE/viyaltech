@@ -14,7 +14,7 @@ cd frontend
 
 docker compose up web                        # dev server with hot reload → http://localhost:5173
 docker compose --profile qa run --rm qa      # browser checks (Playwright) → qa/screenshots, qa/report.json
-docker compose --profile prod up --build     # production build served by nginx → http://localhost:8080
+docker compose --profile prod up --build     # production build served by nginx → http://localhost:4173
 ```
 
 See [`frontend/README.md`](frontend/README.md) for structure, theming and content notes.
