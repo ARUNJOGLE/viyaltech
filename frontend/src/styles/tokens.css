@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Design tokens — Viyal Technologies
+   Brand blue comes from the live site (#066aab) and favicon.
+   Each practice owns one signature hue, used sparingly.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(88px, 12vw, 160px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --header-h: 72px;
+}
+
+/* ---------- Dark (default) ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #06090f;
+  --bg-2: #0a0f18;
+  --bg-elev: #0e1520;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #eaf0f7;
+  --text-dim: #9aa8bb;
+  --text-faint: #5f6d80;
+
+  --brand: #3b8fe6;
+  --brand-deep: #066aab;
+  --brand-ink: #ffffff;
+  --brand-glow: rgba(59, 143, 230, 0.35);
+
+  --spm: #34d399;
+  --aws: #ffa24c;
+  --cyber: #ff6b88;
+  --app: #9a8cff;
+
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  --card-glow: rgba(255, 255, 255, 0.07);
+
+  --logo-filter: none;
+  --partner-bg: #f3f5f8;
+}
+
+/* ---------- Light ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f7fa;
+  --bg-2: #eef2f7;
+  --bg-elev: #ffffff;
+  --surface: rgba(10, 18, 32, 0.025);
+  --surface-2: rgba(10, 18, 32, 0.05);
+  --line: rgba(10, 18, 32, 0.09);
+  --line-strong: rgba(10, 18, 32, 0.18);
+
+  --text: #0a1220;
+  --text-dim: #4d5b70;
+  --text-faint: #8794a6;
+
+  --brand: #066aab;
+  --brand-deep: #05568b;
+  --brand-ink: #ffffff;
+  --brand-glow: rgba(6, 106, 171, 0.22);
+
+  --spm: #059669;
+  --aws: #d2660a;
+  --cyber: #d42f57;
+  --app: #5b48e0;
+
+  --grid-line: rgba(10, 18, 32, 0.05);
+  --shadow: 0 30px 70px -35px rgba(10, 30, 60, 0.35);
+  --card-glow: rgba(6, 106, 171, 0.08);
+
+  /* The official logo is a white wordmark; it is rendered dark on light backgrounds. */
+  --logo-filter: invert(1) brightness(0.12);
+  --partner-bg: #ffffff;
+}
