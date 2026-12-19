@@ -7,7 +7,7 @@ React 19 + TypeScript + Vite 8. Frontend only: no backend, no tracking, fonts se
 ```bash
 docker compose up web                        # http://localhost:5173 (hot reload)
 docker compose --profile qa run --rm qa      # Playwright checks → qa/screenshots, qa/report.json
-docker compose --profile prod up --build     # nginx production build → http://localhost:8080
+docker compose --profile prod up --build     # nginx production build → http://localhost:4173
 ```
 
 Dependencies live in a Docker volume, so there is no `node_modules` on the host.

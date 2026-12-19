@@ -1,7 +1,7 @@
 # Local setup for the Viyal Technologies frontend — everything runs in Docker.
 #
 #   docker compose up web                      -> dev server with hot reload  http://localhost:5173
-#   docker compose --profile prod up --build   -> production build on nginx   http://localhost:8080
+#   docker compose --profile prod up --build   -> production build on nginx   http://localhost:4173
 #   docker compose --profile qa run --rm qa    -> browser checks (screenshots in ./qa/screenshots)
 
 name: viyaltech
@@ -32,7 +32,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8080:80"
+      - "${PROD_PORT:-4173}:80"
 
   qa:
     profiles: ["qa"]
