@@ -618,3 +618,8 @@ a.office__line:hover {
   color: var(--text);
   border-color: var(--line-strong);
 }
+
+/* Placeholder while a lazy page loads */
+.route-loading {
+  min-height: 100svh;
+}

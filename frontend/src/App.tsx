@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 
@@ -9,11 +9,24 @@ import { ScrollProgress } from './components/layout/ScrollProgress';
 import { usePointerSpotlight } from './hooks/usePointerSpotlight';
 
 import { HomePage } from './pages/HomePage';
-import { ServicePage } from './pages/ServicePage';
-import { KnockDokPage } from './pages/KnockDokPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+
+// Inner pages load on demand to keep the first (home) download small.
+const ServicePage = lazy(() => import('./pages/ServicePage').then((m) => ({ default: m.ServicePage })));
+const KnockDokPage = lazy(() => import('./pages/KnockDokPage').then((m) => ({ default: m.KnockDokPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+
+/** Scroll to `#id` once it exists (lazy pages render a moment after navigation). */
+function scrollToHash(id: string) {
+  const started = performance.now();
+  const tick = () => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else if (performance.now() - started < 2000) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 
 export function App() {
   const location = useLocation();
@@ -21,14 +34,11 @@ export function App() {
 
   usePointerSpotlight();
 
-  // New page: start at the top (or at the #hash target) and announce the change.
+  // New page: start at the top, or at the #hash target once it has rendered.
   useEffect(() => {
     if (location.hash) {
-      const el = document.getElementById(location.hash.slice(1));
-      if (el) {
-        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth' }));
-        return;
-      }
+      scrollToHash(location.hash.slice(1));
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [location.pathname, location.hash]);
@@ -54,14 +64,16 @@ export function App() {
       <div className="noise" aria-hidden />
       <Header onOpenPalette={() => setPaletteOpen(true)} />
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services/:slug" element={<ServicePage />} />
-          <Route path="/products/knockdok" element={<KnockDokPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/products/knockdok" element={<KnockDokPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
