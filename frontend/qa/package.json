@@ -1,0 +1,9 @@
+{
+  "name": "viyaltech-qa",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks for the Viyal frontend. Runs inside the Playwright Docker image (see ../docker-compose.yml).",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}
